@@ -534,12 +534,22 @@ button { font: inherit; }
   color: rgba(255, 255, 255, 0.74);
 }
 .deck-indicator {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.06);
   position: relative;
   flex-shrink: 0;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease;
+}
+.deck-trigger:hover .deck-indicator {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.deck-card.is-active .deck-indicator {
+  transform: rotate(180deg);
+  background: rgba(255, 255, 255, 0.14);
 }
 .deck-indicator::before,
 .deck-indicator::after {
@@ -550,8 +560,9 @@ button { font: inherit; }
   width: 14px;
   height: 2px;
   background: #ffffff;
+  border-radius: 2px;
   transform: translate(-50%, -50%);
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
 }
 .deck-indicator::after {
   transform: translate(-50%, -50%) rotate(90deg);
@@ -565,13 +576,16 @@ button { font: inherit; }
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  transition:
+    grid-template-rows 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .deck-card.is-active .deck-panel {
   grid-template-rows: 1fr;
   opacity: 1;
 }
 .deck-panel-inner {
+  min-height: 0;
   overflow: hidden;
 }
 .deck-panel-grid {
@@ -580,6 +594,11 @@ button { font: inherit; }
   gap: 2rem;
   align-items: center;
   padding: 0 2rem 2.25rem;
+  transform: translateY(-10px);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.deck-card.is-active .deck-panel-grid {
+  transform: translateY(0);
 }
 .deck-body p {
   margin: 0 0 1.4rem;

@@ -277,7 +277,7 @@ button { font: inherit; }
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.88fr) minmax(0, 0.96fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
   gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: center;
 }
@@ -994,4 +994,21 @@ button { font: inherit; }
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* 2-column stacked hero right column (image on top + credential card below) */
+.hero-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+.hero-stack .portrait-arch {
+  aspect-ratio: 16 / 10;
+  max-height: 290px;
+}
+.hero-stack .portrait-arch > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
 }

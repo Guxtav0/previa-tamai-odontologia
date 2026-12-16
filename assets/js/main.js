@@ -20,16 +20,23 @@
     if (window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
     document.querySelectorAll('[data-reveal]').forEach((el, idx) => {
       if (idx < 2) {
-        window.gsap.from(el, { y: 12, duration: 0.45, ease: 'power2.out', clearProps: 'transform' });
+        window.gsap.from(el, {
+          y: 14,
+          duration: 0.5,
+          ease: 'power2.out',
+          clearProps: 'transform'
+        });
         return;
       }
       window.gsap.from(el, {
-        y: 16,
+        y: 18,
         opacity: 0,
-        duration: 0.5,
+        duration: 0.52,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
-        scrollTrigger: window.ScrollTrigger ? { trigger: el, start: 'top 92%', once: true } : undefined
+        scrollTrigger: window.ScrollTrigger
+          ? { trigger: el, start: 'top 92%', once: true }
+          : undefined
       });
     });
   }

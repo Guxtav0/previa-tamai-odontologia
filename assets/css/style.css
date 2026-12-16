@@ -852,7 +852,7 @@ button { font: inherit; }
 
 /* FOOTER */
 .site-footer {
-  padding: 0 0 2.25rem;
+  padding: 0 0 5.25rem;
 }
 .footer-shell {
   background: var(--primary-dark);
@@ -887,9 +887,14 @@ button { font: inherit; }
 .ponto-a-credit {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   font-size: 0.82rem;
   color: rgba(228, 242, 244, 0.86);
+}
+.ponto-a-logo {
+  height: 20px;
+  width: auto;
+  flex-shrink: 0;
 }
 
 /* Floating WhatsApp */

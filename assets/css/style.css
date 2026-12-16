@@ -573,20 +573,19 @@ button { font: inherit; }
 }
 
 .deck-panel {
-  display: grid;
-  grid-template-rows: 0fr;
+  height: 0;
+  overflow: hidden;
   opacity: 0;
+  will-change: height, opacity;
   transition:
-    grid-template-rows 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    height 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .deck-card.is-active .deck-panel {
-  grid-template-rows: 1fr;
   opacity: 1;
 }
 .deck-panel-inner {
   min-height: 0;
-  overflow: hidden;
 }
 .deck-panel-grid {
   display: grid;

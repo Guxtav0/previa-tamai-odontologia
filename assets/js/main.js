@@ -16,21 +16,52 @@
     });
   }
 
-  // Interactive stacked treatment deck (Oris Dental reference)
+  // Interactive stacked treatment deck (smooth open/close height animation)
   const deckCards = Array.from(document.querySelectorAll('[data-deck-card]'));
+
+  const closeCard = (item) => {
+    const panel = item.querySelector('.deck-panel');
+    const btn = item.querySelector('.deck-trigger');
+    if (!panel || !item.classList.contains('is-active')) return;
+    panel.style.height = `${panel.scrollHeight}px`;
+    // Force layout flush so the transition starts from the exact current height
+    void panel.offsetHeight;
+    item.classList.remove('is-active');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    panel.style.height = '0px';
+  };
+
+  const openCard = (item) => {
+    const panel = item.querySelector('.deck-panel');
+    const btn = item.querySelector('.deck-trigger');
+    if (!panel) return;
+    item.classList.add('is-active');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    panel.style.height = `${panel.scrollHeight}px`;
+  };
+
   deckCards.forEach((card) => {
     const btn = card.querySelector('.deck-trigger');
-    if (!btn) return;
+    const panel = card.querySelector('.deck-panel');
+    if (!btn || !panel) return;
+
+    panel.style.height = card.classList.contains('is-active') ? 'auto' : '0px';
+
+    panel.addEventListener('transitionend', (ev) => {
+      if (ev.propertyName === 'height' && card.classList.contains('is-active')) {
+        panel.style.height = 'auto';
+      }
+    });
+
     btn.addEventListener('click', () => {
       const isAlreadyActive = card.classList.contains('is-active');
       deckCards.forEach((item) => {
-        item.classList.remove('is-active');
-        const t = item.querySelector('.deck-trigger');
-        if (t) t.setAttribute('aria-expanded', 'false');
+        if (item !== card) closeCard(item);
       });
-      if (!isAlreadyActive) {
-        card.classList.add('is-active');
-        btn.setAttribute('aria-expanded', 'true');
+      if (isAlreadyActive) {
+        closeCard(card);
+      } else {
+        openCard(card);
       }
     });
   });

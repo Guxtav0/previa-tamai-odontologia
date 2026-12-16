@@ -31,10 +31,6 @@
       if (!isAlreadyActive) {
         card.classList.add('is-active');
         btn.setAttribute('aria-expanded', 'true');
-      } else {
-        // Keep at least one open for smooth visual rhythm
-        card.classList.add('is-active');
-        btn.setAttribute('aria-expanded', 'true');
       }
     });
   });
